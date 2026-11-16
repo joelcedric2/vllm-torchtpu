@@ -18,6 +18,12 @@ from vllm_torchtpu.telemetry.eviction_tracker import (
     extract_hardware_span_attributes,
 )
 from vllm_torchtpu.telemetry.lru import BoundedLRU
+from vllm_torchtpu.telemetry.padding_metrics import (
+    TpuPaddingCounterTracker,
+    finish_tpu_padding_warmup,
+    record_tpu_round_padding,
+    register_tpu_padding_collector,
+)
 from vllm_torchtpu.telemetry.token_breakdown import (
     CATEGORIES,
     ChatTurnMarkers,
@@ -50,14 +56,18 @@ __all__ = [
     "SPAN_ATTRIBUTE_KEYS",
     "SessionTurnTracker",
     "TokenBreakdown",
+    "TpuPaddingCounterTracker",
     "compute_rolling_block_hashes",
     "extract_agent_headers",
     "extract_hardware_span_attributes",
+    "finish_tpu_padding_warmup",
     "get_telemetry_service",
     "install_agentic_telemetry_patches",
     "patch_block_pool",
     "patch_output_processor",
     "patch_trace_headers",
+    "record_tpu_round_padding",
+    "register_tpu_padding_collector",
     "reset_telemetry_service",
     "resolve_turn_markers_from_tokenizer",
     "sync_block_size_from_config",
