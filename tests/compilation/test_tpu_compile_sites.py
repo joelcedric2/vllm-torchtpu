@@ -246,7 +246,7 @@ TPU_COMPILE_DECORATORS = {"tpu_compile", "helper_compile"}
 def _uses_tpu_compile(node: ast.expr) -> bool:
     """``tpu_compile`` or ``helper_compile``, bare or as ``<module>.<name>``,
     applied or called."""
-    if isinstance(node, ast.Call):
+    while isinstance(node, ast.Call):
         node = node.func
     if isinstance(node, ast.Attribute):
         return node.attr in TPU_COMPILE_DECORATORS
@@ -310,6 +310,8 @@ def cached(x): ...
 @helper_cache.helper_compile("helper")
 def cached_through_the_module(x): ...
 
+assigned_cached = helper_compile("helper")(f)
+
 class Holder:
     @tpu_compile
     def method(self, x): ...
@@ -332,6 +334,7 @@ def test_the_source_checks_recognize_each_spelling():
         ("annotated",),
         ("cached",),
         ("cached_through_the_module",),
+        ("assigned_cached",),
         ("Holder", "method"),
     ]
 

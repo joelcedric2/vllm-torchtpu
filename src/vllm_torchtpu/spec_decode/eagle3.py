@@ -30,7 +30,7 @@ from vllm.model_executor.model_loader import get_model_loader
 from vllm.v1.kv_cache_interface import FullAttentionSpec
 
 from vllm_torchtpu import envs
-from vllm_torchtpu.compilation.decorators import tpu_compile
+from vllm_torchtpu.compilation.helper_cache import helper_compile
 from vllm_torchtpu.layers.adapter.pipelined_fused_moe import (
     fixed_moe_collection_chunks,
 )
@@ -1204,9 +1204,9 @@ class Eagle3Proposer:
         )
 
     @_static_shape_args
-    @tpu_compile
+    @helper_compile("eagle3_draft_propose_token")
     def _draft_propose_token(self, hidden: torch.Tensor) -> torch.Tensor:
-        # Draft lm-head + greedy argmax, wrapped in one tpu_compile region
+        # Draft lm-head + greedy argmax, wrapped in one helper_compile region
         # keyed on input shape only (mirrors the target's compute_selected_logits).
         # Run raw, compute_logits + argmax + the int32 cast are eager ops the
         # torch-tpu DEFER_AND_FUSE path fuses with per-step-varying neighbors in
@@ -1227,7 +1227,7 @@ class Eagle3Proposer:
         return (draft_id + d2t[draft_id]).to(torch.int32)
 
     @_static_shape_args
-    @tpu_compile
+    @helper_compile("eagle3_draft_gather_rows")
     def _draft_gather_rows(
         self,
         x: torch.Tensor,
@@ -1253,7 +1253,7 @@ class Eagle3Proposer:
         )
 
     @_static_shape_args
-    @tpu_compile
+    @helper_compile("eagle3_draft_combine_hidden_states")
     def _draft_combine_hidden_states(
         self, aux0: torch.Tensor, aux1: torch.Tensor, aux2: torch.Tensor
     ) -> torch.Tensor:
@@ -1270,7 +1270,7 @@ class Eagle3Proposer:
         )
 
     @_static_shape_args
-    @tpu_compile
+    @helper_compile("eagle3_draft_seed_input_ids")
     def _draft_seed_input_ids(
         self,
         input_ids: torch.Tensor,
