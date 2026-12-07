@@ -33,7 +33,6 @@ model's ``spec_verify_sampler``.
 
 from collections.abc import Sequence
 from dataclasses import replace
-from typing import Any
 
 import torch
 
@@ -48,6 +47,7 @@ from vllm_torchtpu.layers.adapter.sample.top_k_top_p import (
     topk_mask,
     topp_mask,
 )
+from vllm_torchtpu.runner.spec_verify_sampler import SpecVerifyInputs
 from vllm_torchtpu.utils import synchronize_tensors
 
 SAMPLING_EPS = 1e-5
@@ -508,11 +508,10 @@ def spec_verify_sample_fused(
 
 
 class FusedSpecVerify:
-    """A runner spec-verify sampler over `spec_verify_sample_fused`; `inputs`
-    is the runner's per-chunk verify inputs dataclass (the runner does not
-    take a model sampler yet, so nothing installs it)."""
+    """`runner.spec_verify_sampler.SpecVerifySampler` over
+    `spec_verify_sample_fused`."""
 
-    def sample(self, inputs: Any) -> torch.Tensor:
+    def sample(self, inputs: SpecVerifyInputs) -> torch.Tensor:
         # Under speculative decoding the top-k bisection is dropped when
         # top-k/top-p is applied and no running request sets top-k.
         apply_top_k = not inputs.apply_topk_topp or inputs.any_top_k
@@ -540,7 +539,7 @@ class FusedSpecVerify:
 
     def precompile(
         self,
-        inputs: Any,
+        inputs: SpecVerifyInputs,
         sampler_variants: Sequence[tuple[int, bool]],
     ) -> None:
         """Every variant `sample` can pick: the runner's (topk_candidates,

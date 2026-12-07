@@ -115,6 +115,16 @@ def test_int4_msa_cache_profile():
             plan.selected(_config(kv_cache_dtype=kv, additional=int4), "msa_cache")
 
 
+def test_spec_verify_slot_binds_the_sampler_hook():
+    """fused: a runner spec_verify_sampler (spec_verify.FusedSpecVerify);
+    unfused, or no speculative decoding: None (the runner's verify)."""
+    from vllm_torchtpu.runner.spec_verify_sampler import SpecVerifySampler
+
+    sampler = plan.selected(_config(), "spec_verify")
+    assert isinstance(sampler(), SpecVerifySampler)
+    assert plan.selected(_config(spec=False), "spec_verify") is None
+
+
 _ENV_READS = re.compile(r"os\.environ|os\.getenv|\bgetenv\(")
 
 
