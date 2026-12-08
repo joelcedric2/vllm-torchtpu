@@ -158,15 +158,17 @@ def _build(cls, ranks, table):
     return layers
 
 
+# int32: the ids the TPU runner builds (runner/tpu_runner.py input_ids_cpu).
+@pytest.mark.parametrize("id_dtype", [torch.int32, torch.int64])
 @pytest.mark.parametrize("dp, tp", [(4, 2), (2, 1), (1, 4)])
-def test_embedding_matches_unsharded(dp, tp):
+def test_embedding_matches_unsharded(dp, tp, id_dtype):
     torch.manual_seed(0)
     table = torch.randn(VOCAB, HIDDEN)
     ranks = _layout(dp, tp)
     layers = _build(VocabParallelEmbedding, ranks, table)
     assert {layer.weight.shape[0] for layer in layers} == {256 // (dp * tp)}
     # Each engine its own ids (shared by its TP ranks), the same count on all.
-    ids = [torch.randint(0, VOCAB, (7,)) for _ in range(dp)]
+    ids = [torch.randint(0, VOCAB, (7,), dtype=id_dtype) for _ in range(dp)]
 
     # Through the layer's own forward: the TPU vocab patch dispatches it.
     out = _run_ranks(ranks, lambda r: layers[ranks.index(r)](ids[r.dp_rank]))
@@ -348,6 +350,41 @@ def test_tp_only_lm_head_keeps_the_stock_path():
     hidden = torch.randn(3, HIDDEN)
     got = dp_vocab_parallel.TpuLogitsProcessor(VOCAB)(head, hidden)
     torch.testing.assert_close(got, hidden @ head.weight[:VOCAB].T)
+
+
+def test_vocab_bounds_are_int32_buffers():
+    """The patch registers every shard bound as an int32 buffer with the value
+    of its shard_indices field."""
+    head = ParallelLMHead(VOCAB, HIDDEN, params_dtype=torch.float32, disable_tp=True)
+    for name in dp_vocab_parallel.SHARD_BOUND_BUFFERS:
+        bound = getattr(head, name)
+        assert bound.dtype == torch.int32, name
+        assert int(bound) == getattr(head.shard_indices, name), name
+
+
+@pytest.mark.parametrize("id_dtype", [torch.int32, torch.int64])
+def test_masked_ids_match_int64_bounds(id_dtype):
+    """With the int32 bounds, every rank's masked ids and mask equal those of
+    the int64 bounds main registered. The masked ids keep the id dtype (main
+    promoted int32 ids to int64); both embedding paths call .long() on them
+    before the lookup."""
+    import vllm.model_executor.layers.vocab_parallel_embedding as vpe
+
+    ranks = _layout(4, 2)
+    layers = _build(VocabParallelEmbedding, ranks, torch.randn(VOCAB, HIDDEN))
+    # Every id of the padded vocab, plus one past its end.
+    ids = torch.arange(257, dtype=id_dtype)
+    for layer in layers:
+        bounds = [
+            getattr(layer, name) for name in dp_vocab_parallel.SHARD_BOUND_BUFFERS
+        ]
+        got, got_mask = vpe.get_masked_input_and_mask(ids, *bounds)
+        want, want_mask = vpe.get_masked_input_and_mask(
+            ids, *(b.to(torch.int64) for b in bounds)
+        )
+        assert got.dtype == id_dtype
+        torch.testing.assert_close(got.long(), want.long(), rtol=0, atol=0)
+        torch.testing.assert_close(got_mask, want_mask, rtol=0, atol=0)
 
 
 def _config(

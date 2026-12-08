@@ -2031,39 +2031,15 @@ def _patch_vllm_vocab_parallel_embedding() -> None:
         if dp_vocab_group is not None:
             setattr(self, dp_vocab_parallel.DP_VOCAB_ATTR, True)
         if not hasattr(self, "org_vocab_start_index"):
-            self.register_buffer(
-                "org_vocab_start_index",
-                torch.tensor(
-                    self.shard_indices.org_vocab_start_index, dtype=torch.int64
-                ),
-                persistent=False,
-            )
-            self.register_buffer(
-                "org_vocab_end_index",
-                torch.tensor(self.shard_indices.org_vocab_end_index, dtype=torch.int64),
-                persistent=False,
-            )
-            self.register_buffer(
-                "num_org_vocab_padding",
-                torch.tensor(
-                    self.shard_indices.num_org_vocab_padding, dtype=torch.int64
-                ),
-                persistent=False,
-            )
-            self.register_buffer(
-                "added_vocab_start_index",
-                torch.tensor(
-                    self.shard_indices.added_vocab_start_index, dtype=torch.int64
-                ),
-                persistent=False,
-            )
-            self.register_buffer(
-                "added_vocab_end_index",
-                torch.tensor(
-                    self.shard_indices.added_vocab_end_index, dtype=torch.int64
-                ),
-                persistent=False,
-            )
+            # int32: the bounds fit, and the runner builds int32 token ids, so
+            # the masking in get_masked_input_and_mask stays int32 instead of
+            # promoting the ids to int64.
+            for name in dp_vocab_parallel.SHARD_BOUND_BUFFERS:
+                self.register_buffer(
+                    name,
+                    torch.tensor(getattr(self.shard_indices, name), dtype=torch.int32),
+                    persistent=False,
+                )
 
     def patched_forward(self, input_):
         if getattr(self, dp_vocab_parallel.DP_VOCAB_ATTR, False):
