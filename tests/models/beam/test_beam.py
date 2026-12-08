@@ -492,17 +492,22 @@ def _qk_norm(q, k, q_weight, k_weight, positions, rotary_emb):
     )
 
 
-def _qk_norm_rope_case(generator):
+def _qk_norm_rope_case(generator, *, cache_dtype=FP32):
     q, k, q_weight, k_weight = _qk_inputs(generator, 17)
     positions = torch.arange(17) * 3
     max_position = 51
     # Random angles rather than a RoPE schedule, so every channel pair differs.
     angle = torch.randn(max_position, HEAD_DIM // 2, generator=generator)
-    cache = torch.cat((angle.cos(), angle.sin()), -1)
+    cache = torch.cat((angle.cos(), angle.sin()), -1).to(cache_dtype)
     with set_current_vllm_config(VllmConfig(device_config=DeviceConfig("cpu"))):
         # Base is unused; cos_sin_cache is replaced below.
         rope = RotaryEmbedding(
-            HEAD_DIM, HEAD_DIM, max_position, 10000.0, is_neox_style=True, dtype=FP32
+            HEAD_DIM,
+            HEAD_DIM,
+            max_position,
+            10000.0,
+            is_neox_style=True,
+            dtype=cache_dtype,
         )
     rope.cos_sin_cache = cache
     q_rotated, k_rotated = RotaryEmbedding.forward_static(
@@ -544,6 +549,7 @@ OP_CASES = {
     "silu_mul": _silu_mul_case,
     "softcap": _softcap_case,
     "qk_norm_rope": _qk_norm_rope_case,
+    "qk_norm_rope_bf16": functools.partial(_qk_norm_rope_case, cache_dtype=BF16),
     "qk_norm_ssmax": _qk_norm_ssmax_case,
     "output_gate": _output_gate_case,
 }
@@ -558,10 +564,14 @@ def _as_tuple(output):
 def test_beam_op_matches_reference(case):
     """Each op matches its fp32 reference and its rounding points, bit-exact."""
     op, args, expected = case(torch.Generator().manual_seed(0))
+    rope = args[-1] if isinstance(args[-1], RotaryEmbedding) else None
+    cache_dtype = rope.cos_sin_cache.dtype if rope is not None else None
     for value, reference in zip(_as_tuple(op(*args)), expected, strict=True):
         assert value.dtype == reference.dtype == BF16
         # Bit-exact: a dropped or extra rounding step changes some elements.
         torch.testing.assert_close(value, reference, rtol=0, atol=0)
+    if rope is not None:
+        assert rope.cos_sin_cache.dtype == cache_dtype
 
 
 @torch.no_grad()
