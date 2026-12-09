@@ -206,7 +206,9 @@ RUN apt-get update && \
 
 # tcmalloc for every derived image. Set after the install above, so that
 # intermediate steps do not fail preloading a library that is not there yet.
-ENV LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libtcmalloc.so.4
+# Use the bare soname so the dynamic linker resolves it from the architecture's
+# multiarch lib directory on both x86_64 and aarch64.
+ENV LD_PRELOAD=libtcmalloc.so.4
 
 # The interpreter lives in /usr/local, so Debian's usual /usr/bin/python3 does
 # not exist. Nothing in this repo needs it, but third-party tooling run inside
@@ -241,9 +243,9 @@ COPY --from=rvllm /out/ /usr/local/bin/
 # cleanly in the minimal base image (before ci/dev/omni install additional
 # system packages), so every build catches missing runtime libraries before
 # prod is published.
-RUN test -e "$LD_PRELOAD" && \
+RUN ldd /usr/bin/python3 | grep -Fq "${LD_PRELOAD} => /" && \
     PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -c \
-    "import av, cv2, jax, numba, PIL, ray, scipy, soundfile, torch, torchaudio, torchvision, tpu_sync, transformers, vllm"
+    "import av, cv2, jax, numba, PIL, platform, ray, scipy, soundfile, torch, torchaudio, torchvision, transformers, vllm; platform.machine() != 'x86_64' or __import__('tpu_sync')"
 
 
 # Variant 2: The CI Environment (CI/CD Variant)
