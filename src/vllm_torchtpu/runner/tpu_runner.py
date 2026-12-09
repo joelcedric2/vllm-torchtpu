@@ -5295,6 +5295,12 @@ class TPUModelRunner(GPUModelRunner):
         self.model = model
         self._init_fused_greedy_head()
         if self._is_deepseek_v41:
+            if envs.TPU_DEEPSEEK_V41_ENGRAM_COLUMN_PARALLEL:
+                from vllm_torchtpu.models.vllm.deepseek_v41.common.engram_columns import (  # noqa: E501
+                    prepare_column_parallel_wkv,
+                )
+
+                prepare_column_parallel_wkv(self.model)
             depth = getattr(model, "token_lookback_depth", 0)
             self.lookback_token_ids = (
                 self._make_buffer(self.max_num_reqs, depth, dtype=torch.int32)

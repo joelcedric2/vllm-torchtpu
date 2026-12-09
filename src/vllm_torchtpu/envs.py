@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     TPU_DEEPSEEK_V41_IMPL: str = "v2"
     TPU_DEEPSEEK_V41_ENGRAM_CPU_OFFLOAD: bool = False
     TPU_DEEPSEEK_V41_ENGRAM_HBM: str = "auto"
+    TPU_DEEPSEEK_V41_ENGRAM_COLUMN_PARALLEL: bool = True
     TPU_DEEPSEEK_V41_DECODE_FUSION: str = "auto"
     TPU_DEEPSEEK_V41_INDEXER_ISSUE_DEPTH: int | None = None
     TPU_DEEPSEEK_V41_REUSE_WINDOW_STARTS: bool = True
@@ -483,6 +484,12 @@ environment_variables: dict[str, Callable[[], Any]] = {
         "auto",
         ["auto", "off", "first", "all"],
         case_sensitive=False,
+    ),
+    # Split Engram per-channel FP8 wkv columns across cores sharing a physical
+    # TPU chip for low-batch decode (0 < T <= 64), halving weight HBM reads
+    # per core. Larger steps keep the single-pass fused engram_gate kernel.
+    "TPU_DEEPSEEK_V41_ENGRAM_COLUMN_PARALLEL": env_bool(
+        "TPU_DEEPSEEK_V41_ENGRAM_COLUMN_PARALLEL", default=True
     ),
     # DSv4.1 decode preparation region fusions (decode_preparation.admit).
     # "auto" (default): fuse measured decode buckets and log one warning per
