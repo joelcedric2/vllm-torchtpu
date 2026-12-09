@@ -55,6 +55,7 @@ from vllm_torchtpu.models.qwen4_exp.layers.ple import (
     Qwen4ExpPLETable,
 )
 from vllm_torchtpu.models.qwen4_exp.model import Qwen4ExpForCausalLM
+from vllm_torchtpu.models.qwen4_exp.ops import token_padding as qwen4_padding
 from vllm_torchtpu.models.qwen4_exp.ops.ple import (
     head_vocab_sizes,
     layer_multipliers,
@@ -349,6 +350,8 @@ class _FakeSublayer(nn.Module):
         self.proj = nn.Linear(HIDDEN, HIDDEN, bias=False)
         self.calls: list[dict[str, torch.Tensor]] = []
         self.indexer = None
+        # Qwen4ExpModel keys the step's attention metadata by this name.
+        self.attn = SimpleNamespace(layer_name=f"{kwargs.get('prefix', '')}.attn")
 
     def forward(self, *args: torch.Tensor, **kwargs: torch.Tensor) -> torch.Tensor:
         self.calls.append(kwargs)
@@ -1213,6 +1216,32 @@ def test_ple_table_finalize_weights_chunks_large_table(
 # ---------------------------------------------------------------------------
 # Sequence parallelism helpers and decoder parity
 # ---------------------------------------------------------------------------
+@pytest.mark.parametrize(
+    ("rows", "num_valid", "shard", "want_kept"),
+    [
+        pytest.param(4, 4, None, 4, id="all_real"),
+        pytest.param(4, 1, None, 1, id="mostly_padding"),
+        pytest.param(4, 0, None, 0, id="all_padding"),
+        # Shard rank 1 of rows 4 to 7: real rows 4 and 5.
+        pytest.param(4, 6, 1, 2, id="shard_partial"),
+        pytest.param(4, 3, 1, 0, id="shard_all_padding"),
+        # Share padding past the step's rows is padding too.
+        pytest.param(4, 10, 2, 2, id="shard_share_padding"),
+    ],
+)
+def test_zero_padded_rows(
+    rows: int, num_valid: int, shard: int | None, want_kept: int
+) -> None:
+    x = torch.arange(1, rows * HIDDEN + 1, dtype=torch.float32).reshape(rows, HIDDEN)
+    out = qwen4_padding.zero_padded_rows(
+        x,
+        torch.tensor([num_valid], dtype=torch.int32),
+        shard_index=None if shard is None else torch.tensor([shard], dtype=torch.int32),
+    )
+    torch.testing.assert_close(out[:want_kept], x[:want_kept], rtol=0, atol=0)
+    assert torch.all(out[want_kept:] == 0)
+
+
 @pytest.mark.parametrize("tp_size", [2, 4], ids=["tp2", "tp4"])
 @pytest.mark.parametrize("num_tokens", [1, 3, 4, 5, 7, 8])
 def test_sequence_parallel_helpers_roundtrip(
