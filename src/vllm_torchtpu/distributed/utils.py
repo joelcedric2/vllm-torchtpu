@@ -148,6 +148,31 @@ _RAIDEN_TELEMETRY_MODULE = None
 _RAIDEN_TELEMETRY_CONFIGURED = False
 _RAIDEN_TELEMETRY_CONFIGURED_BACKENDS: frozenset[str] | None = None
 _RAIDEN_TELEMETRY_IMPORT_ATTEMPTED = False
+_RAIDEN_TELEMETRY_HOST_MODULE = None
+_RAIDEN_TELEMETRY_HOST_IMPORT_ATTEMPTED = False
+
+
+def get_raiden_telemetry_host_module():
+    """Gets and caches the host-only TPU Raiden extension if it binds telemetry.
+
+    Unlike ``get_raiden_telemetry_module()``, importing ``_tpu_raiden_host``
+    does not load ``torch_tpu`` and is safe in CPU-only frontend/API-server
+    processes that only need static metric descriptors. Returns ``None`` if the
+    host extension is unavailable or does not expose ``ALL_METRICS``.
+    """
+    global _RAIDEN_TELEMETRY_HOST_MODULE, _RAIDEN_TELEMETRY_HOST_IMPORT_ATTEMPTED
+    if not _RAIDEN_TELEMETRY_HOST_IMPORT_ATTEMPTED:
+        _RAIDEN_TELEMETRY_HOST_IMPORT_ATTEMPTED = True
+        try:
+            from tpu_sync.api.torch import kv_cache_manager as kcm
+
+            host_mod = kcm._host_impl()
+            if hasattr(host_mod, "ALL_METRICS"):
+                _RAIDEN_TELEMETRY_HOST_MODULE = host_mod
+        except Exception as e:
+            logger.debug("Host-only TPU Raiden telemetry module unavailable: %s", e)
+            return None
+    return _RAIDEN_TELEMETRY_HOST_MODULE
 
 
 def get_raiden_telemetry_module():

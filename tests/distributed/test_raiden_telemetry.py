@@ -163,6 +163,77 @@ class TestRaidenTelemetryUtils:
         dist_utils.configure_raiden_telemetry()
         assert dist_utils._RAIDEN_TELEMETRY_CONFIGURED is False
 
+    def test_get_raiden_telemetry_host_module_cached(self, monkeypatch):
+        monkeypatch.setattr(dist_utils, "_RAIDEN_TELEMETRY_HOST_MODULE", None)
+        monkeypatch.setattr(
+            dist_utils, "_RAIDEN_TELEMETRY_HOST_IMPORT_ATTEMPTED", False
+        )
+        mock_host = SimpleNamespace(ALL_METRICS=[SimpleNamespace(name="m")])
+        mock_kcm = MagicMock()
+        mock_kcm._host_impl.return_value = mock_host
+        mock_torch = MagicMock()
+        mock_torch.kv_cache_manager = mock_kcm
+        mock_api = MagicMock()
+        mock_api.torch = mock_torch
+        mock_tpu_sync = MagicMock()
+        mock_tpu_sync.api = mock_api
+
+        with patch.dict(
+            "sys.modules",
+            {
+                "tpu_sync": mock_tpu_sync,
+                "tpu_sync.api": mock_api,
+                "tpu_sync.api.torch": mock_torch,
+                "tpu_sync.api.torch.kv_cache_manager": mock_kcm,
+            },
+        ):
+            mod1 = dist_utils.get_raiden_telemetry_host_module()
+            assert mod1 is mock_host
+            mock_kcm._host_impl.assert_called_once()
+            mock_kcm._torch_impl.assert_not_called()
+
+            mod2 = dist_utils.get_raiden_telemetry_host_module()
+            assert mod2 is mock_host
+            mock_kcm._host_impl.assert_called_once()
+
+    def test_get_raiden_telemetry_host_module_without_all_metrics_returns_none(
+        self, monkeypatch
+    ):
+        monkeypatch.setattr(dist_utils, "_RAIDEN_TELEMETRY_HOST_MODULE", None)
+        monkeypatch.setattr(
+            dist_utils, "_RAIDEN_TELEMETRY_HOST_IMPORT_ATTEMPTED", False
+        )
+        mock_kcm = MagicMock()
+        mock_kcm._host_impl.return_value = object()
+        mock_torch = MagicMock()
+        mock_torch.kv_cache_manager = mock_kcm
+        mock_api = MagicMock()
+        mock_api.torch = mock_torch
+        mock_tpu_sync = MagicMock()
+        mock_tpu_sync.api = mock_api
+
+        with patch.dict(
+            "sys.modules",
+            {
+                "tpu_sync": mock_tpu_sync,
+                "tpu_sync.api": mock_api,
+                "tpu_sync.api.torch": mock_torch,
+                "tpu_sync.api.torch.kv_cache_manager": mock_kcm,
+            },
+        ):
+            assert dist_utils.get_raiden_telemetry_host_module() is None
+
+    def test_get_raiden_telemetry_host_module_import_error(self, monkeypatch):
+        monkeypatch.setattr(dist_utils, "_RAIDEN_TELEMETRY_HOST_MODULE", None)
+        monkeypatch.setattr(
+            dist_utils, "_RAIDEN_TELEMETRY_HOST_IMPORT_ATTEMPTED", False
+        )
+        with patch.dict(
+            "sys.modules",
+            {"tpu_sync": None, "tpu_sync.api.torch.kv_cache_manager": None},
+        ):
+            assert dist_utils.get_raiden_telemetry_host_module() is None
+
 
 class TestTpuKVConnectorStatsDynamicMetrics:
     """Tests for TpuKVConnectorStats handling dynamic Raiden telemetry metrics."""
@@ -234,6 +305,10 @@ class TestTpuKVConnectorPromMetricsDynamicMetrics:
         mock_telemetry.get_metric_metadata.return_value = descriptors
 
         with (
+            patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_host_module",
+                return_value=None,
+            ),
             patch(
                 "vllm_torchtpu.distributed.utils.get_raiden_telemetry_module",
                 return_value=mock_telemetry,
@@ -354,9 +429,15 @@ class TestTpuKVConnectorPromMetricsDynamicMetrics:
             "Failed to read metadata"
         )
 
-        with patch(
-            "vllm_torchtpu.distributed.utils.get_raiden_telemetry_module",
-            return_value=mock_telemetry,
+        with (
+            patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_host_module",
+                return_value=None,
+            ),
+            patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_module",
+                return_value=mock_telemetry,
+            ),
         ):
             metrics = TpuKVConnectorPromMetrics(
                 vllm_config=MagicMock(),
@@ -376,9 +457,15 @@ class TestTpuKVConnectorPromMetricsDynamicMetrics:
             Counter: partial(Counter, registry=registry),
             Histogram: partial(Histogram, registry=registry),
         }
-        with patch(
-            "vllm_torchtpu.distributed.utils.configure_raiden_telemetry",
-            side_effect=RuntimeError("configure boom"),
+        with (
+            patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_host_module",
+                return_value=None,
+            ),
+            patch(
+                "vllm_torchtpu.distributed.utils.configure_raiden_telemetry",
+                side_effect=RuntimeError("configure boom"),
+            ),
         ):
             metrics = TpuKVConnectorPromMetrics(
                 vllm_config=MagicMock(),
@@ -387,6 +474,55 @@ class TestTpuKVConnectorPromMetricsDynamicMetrics:
                 per_engine_labelvalues={0: ["my_model", "0"]},
             )
         assert metrics.dynamic_metrics == {}
+
+    def test_prefers_host_module_metadata_without_loading_torch_impl(self):
+        registry = CollectorRegistry()
+        metric_types = {
+            Gauge: partial(Gauge, registry=registry),
+            Counter: partial(Counter, registry=registry),
+            Histogram: partial(Histogram, registry=registry),
+        }
+        host_module = SimpleNamespace(
+            ALL_METRICS=[
+                SimpleNamespace(
+                    name="sent_bytes_total",
+                    type="COUNTER",
+                    description="Sent bytes",
+                    label_names=["direction"],
+                ),
+            ]
+        )
+        with (
+            patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_host_module",
+                return_value=host_module,
+            ),
+            patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_module"
+            ) as mock_torch_mod,
+            patch(
+                "vllm_torchtpu.distributed.utils.configure_raiden_telemetry"
+            ) as mock_conf,
+        ):
+            metrics = TpuKVConnectorPromMetrics(
+                vllm_config=MagicMock(),
+                metric_types=metric_types,
+                labelnames=["model_name", "engine"],
+                per_engine_labelvalues={0: ["my_model", "0"]},
+            )
+            mock_torch_mod.assert_not_called()
+            mock_conf.assert_not_called()
+
+        assert "tpu_raiden_sent_bytes_total" in metrics.dynamic_metrics
+
+    def test_queue_length_gauges_use_mostrecent_multiprocess_mode(self):
+        metrics = self._setup_prom_metrics([])
+        assert (
+            metrics.gauge_tpu_prefill_queue_length[0]._multiprocess_mode == "mostrecent"
+        )
+        assert (
+            metrics.gauge_tpu_decode_queue_length[0]._multiprocess_mode == "mostrecent"
+        )
 
     def test_prometheus_only_mode_skips_dynamic_collector_registration(self):
         registry = CollectorRegistry()

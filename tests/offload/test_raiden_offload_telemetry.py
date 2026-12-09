@@ -470,6 +470,10 @@ class TestTPUMultiConnectorSharedRegistryAndDrain:
         mock_telemetry.get_metric_metadata.return_value = _sample_raiden_descriptors()
         with (
             patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_host_module",
+                return_value=None,
+            ),
+            patch(
                 "vllm_torchtpu.distributed.utils.get_raiden_telemetry_module",
                 return_value=mock_telemetry,
             ),
@@ -549,6 +553,10 @@ class TestRaidenPromMetricsDynamicMetricsProperty:
         mock_telemetry = MagicMock()
         mock_telemetry.get_metric_metadata.return_value = _sample_raiden_descriptors()
         with (
+            patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_host_module",
+                return_value=None,
+            ),
             patch(
                 "vllm_torchtpu.distributed.utils.get_raiden_telemetry_module",
                 return_value=mock_telemetry,

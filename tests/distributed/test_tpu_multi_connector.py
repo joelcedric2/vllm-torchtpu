@@ -457,7 +457,13 @@ class TestRaidenTelemetryDrainOwnership:
             ),
             scheduler_config=SimpleNamespace(disable_hybrid_kv_cache_manager=True),
         )
-        with patch("vllm_torchtpu.distributed.utils.configure_raiden_telemetry"):
+        with (
+            patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_host_module",
+                return_value=None,
+            ),
+            patch("vllm_torchtpu.distributed.utils.configure_raiden_telemetry"),
+        ):
             raiden_prom = TpuKVConnectorPromMetrics(
                 vllm_config=MagicMock(),
                 metric_types=metric_types,  # type: ignore[arg-type]

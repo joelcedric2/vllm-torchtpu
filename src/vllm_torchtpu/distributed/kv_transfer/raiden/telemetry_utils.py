@@ -189,12 +189,16 @@ class RaidenDynamicPromMetrics:
         metric_defs: dict[str, tuple[str, Any, list[str]]] = {}
         descriptors: list[Any] = []
         try:
-            # Ensure C++ telemetry metadata is initialized before reading
-            # descriptors.
-            dist_utils.configure_raiden_telemetry(backends=self._backends)
-            telemetry = dist_utils.get_raiden_telemetry_module()
-            if telemetry is not None and hasattr(telemetry, "get_metric_metadata"):
-                descriptors = list(telemetry.get_metric_metadata() or [])
+            host_telemetry = dist_utils.get_raiden_telemetry_host_module()
+            if host_telemetry is not None and hasattr(host_telemetry, "ALL_METRICS"):
+                descriptors = list(host_telemetry.ALL_METRICS or [])
+            else:
+                # Fallback for older tpu-sync wheels where telemetry bindings
+                # live only in the torch extension.
+                dist_utils.configure_raiden_telemetry(backends=self._backends)
+                telemetry = dist_utils.get_raiden_telemetry_module()
+                if telemetry is not None and hasattr(telemetry, "get_metric_metadata"):
+                    descriptors = list(telemetry.get_metric_metadata() or [])
         except Exception as e:
             logger.warning("Failed to load TPU Raiden telemetry descriptors: %s", e)
 

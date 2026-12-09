@@ -5754,6 +5754,10 @@ class TestTPUConnectorStats(unittest.TestCase):
 
         with (
             patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_host_module",
+                return_value=None,
+            ),
+            patch(
                 "vllm_torchtpu.distributed.utils.get_raiden_telemetry_module",
                 return_value=mock_telemetry,
             ),
@@ -5813,6 +5817,10 @@ class TestTPUConnectorStats(unittest.TestCase):
         ]
 
         with (
+            patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_host_module",
+                return_value=None,
+            ),
             patch(
                 "vllm_torchtpu.distributed.utils.get_raiden_telemetry_module",
                 return_value=mock_telemetry,
@@ -5908,6 +5916,10 @@ class TestTPUConnectorStats(unittest.TestCase):
         ]
 
         with (
+            patch(
+                "vllm_torchtpu.distributed.utils.get_raiden_telemetry_host_module",
+                return_value=None,
+            ),
             patch(
                 "vllm_torchtpu.distributed.utils.get_raiden_telemetry_module",
                 return_value=mock_telemetry,
