@@ -786,6 +786,966 @@
       "concise_description": "No matching overload found for function `vllm.model_executor.layers.fused_moe.routed_experts.RoutedExperts.weight_loader` called with arguments: (Unknown, Tensor, Unknown, Unknown, Unknown, Unknown, return_success=bool | Unknown)"
     },
     {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/attention.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Tensor, ...]` is not assignable to declared return type `tuple[Tensor, Tensor, Tensor, Tensor, Tensor]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/attention.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `shape`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/attention.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/attention.py",
+      "name": "unsupported-operation",
+      "concise_description": "Cannot set item in `dict[str, Tensor]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/attention.py",
+      "name": "unsupported-operation",
+      "concise_description": "Cannot set item in `dict[str, Tensor]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/collectives/pallas_all_reduce.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `ndarray | None` is not assignable to parameter `tab` with type `ndarray` in function `vllm_torchtpu.models.minimax_m3.experimental.kernels.collectives.tp_all_reduce_rh.all_reduce`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/collectives/pallas_all_reduce.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `torch_tpu._internal.pallas.pallas.jax_op` called with arguments: (Literal['pallas::minimax_m3_tp_hier_reduce_scatter', 'pallas::minimax_m3_tp_qar_reduce_scatter'], (x: Array, rank: Array) -> Array, mesh=Unknown, input_partition_specs=tuple[P, P], output_partition_specs=P)"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/collectives/pallas_all_reduce.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `torch_tpu._internal.pallas.pallas.jax_op` called with arguments: (str, (x: Array, rank: Array) -> Array, mesh=Unknown, input_partition_specs=tuple[P, P], output_partition_specs=P)"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `None` is not assignable to parameter `cu_q_lens` with type `Array` in function `attend_block`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `head_size`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `num_heads`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `sharded_draft_dcp`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `sharded_draft_dcp`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `sharded_draft_dcp`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `sharded_draft_dcp`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `torch._C.TensorBase.to` called with arguments: (Module | Tensor | device)"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "not-iterable",
+      "concise_description": "Type `None` is not iterable"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "not-iterable",
+      "concise_description": "Type `None` is not iterable"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "unsupported-operation",
+      "concise_description": "`*` is not supported between `Tensor` and `None`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/cp_draft_attention.py",
+      "name": "unsupported-operation",
+      "concise_description": "`/` is not supported between `Tensor` and `None`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/draft_dcp.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor | None` is not assignable to parameter `k_scale` with type `float | None` in function `vllm_torchtpu.models.minimax_m3.experimental.cp_draft_attention.build_ops`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/draft_dcp.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor | None` is not assignable to parameter `v_scale` with type `float | None` in function `vllm_torchtpu.models.minimax_m3.experimental.cp_draft_attention.build_ops`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `MiniMaxM3VLTextConfig | Unknown` is not assignable to parameter `config` with type `Qwen3Config` in function `vllm.model_executor.models.qwen3_dflash._resolve_layer_attention`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `attn` with type `Module` in function `_context_kv`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `attn` with type `Module` in function `_context_kv`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `linear` with type `Module` in function `_flipped_weight`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-assignment",
+      "concise_description": "`GemmaRMSNorm` is not assignable to attribute `hidden_norm` with type `RMSNorm`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-assignment",
+      "concise_description": "`GemmaRMSNorm` is not assignable to attribute `input_layernorm` with type `RMSNorm`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-assignment",
+      "concise_description": "`GemmaRMSNorm` is not assignable to attribute `k_norm` with type `RMSNorm`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-assignment",
+      "concise_description": "`GemmaRMSNorm` is not assignable to attribute `norm` with type `RMSNorm`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-assignment",
+      "concise_description": "`GemmaRMSNorm` is not assignable to attribute `post_attention_layernorm` with type `RMSNorm`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-assignment",
+      "concise_description": "`GemmaRMSNorm` is not assignable to attribute `q_norm` with type `RMSNorm`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-assignment",
+      "concise_description": "`MiniMaxM3DSparkModel` is not assignable to attribute `model` with type `Qwen3Model`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-assignment",
+      "concise_description": "`MiniMaxM3MLP` is not assignable to attribute `mlp` with type `Qwen2MLP`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-index",
+      "concise_description": "Cannot index into `Module`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `Module | Tensor` is not assignable to declared return type `Tensor | None`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `attn`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `attn`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `attn`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `attn`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `attn`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `attn`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `attn`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `attn`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `head_dim`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `head_dim`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `head_dim`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `head_dim`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `head_dim`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `k_norm`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `k_norm`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `kv_size`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `markov_w1`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `markov_w1`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `markov_w2`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `markov_w2`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `num_heads`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `num_kv_heads`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `num_kv_heads`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `q_size`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `qkv_proj`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `rotary_emb`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `rotary_emb`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/dspark.py",
+      "name": "read-only",
+      "concise_description": "Cannot set field `model_type`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/fp8_lm_head.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `weight` with type `Tensor` in function `quantize`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/fp8_lm_head.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `list[Module | Tensor]` is not assignable to parameter `tensors` with type `Sequence[Tensor] | Tensor | None` in function `vllm_torchtpu.utils.synchronize_tensors`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/fused_moe_gmm.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Array | None` is not assignable to parameter `a` with type `Array | builtins.bool | numpy.bool | complex | float | int | ndarray | number` in function `jax.numpy.argsort`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/fused_moe_gmm.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, Array | Unknown, Array, Array, Array, Array, Array | None]` is not assignable to declared return type `tuple[Array, ...]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/fused_moe_gmm.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `astype`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/fused_moe_gmm.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `astype`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/fused_moe_gmm.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `dtype`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/collectives/qar_reduce_scatter.py",
+      "name": "bad-return",
+      "concise_description": "Function declared to return `Array`, but one or more paths are missing an explicit `return`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_decode_stream.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `debug` with type `bool` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_decode_stream.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `grid` with type `tuple[GridElement, ...]` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_decode_stream.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `input_output_aliases` with type `Mapping[int, int]` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_decode_stream.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `metadata` with type `dict[str, str] | None` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_decode_stream.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `scratch_shapes` with type `Mapping[str, ScratchShape | ScratchShapeTree] | Sequence[ScratchShape | ScratchShapeTree | None]` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_v2.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Array | None` is not assignable to parameter `rhs1_scale` with type `Array` in function `vllm_torchtpu.models.minimax_m3.experimental.kernels.megablox.gmm_decode_stream.gmm_decode_stream_mlp`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_v2.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Array | None` is not assignable to parameter `rhs2_scale` with type `Array` in function `vllm_torchtpu.models.minimax_m3.experimental.kernels.megablox.gmm_decode_stream.gmm_decode_stream_mlp`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_v2.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `MemoryRef` is not assignable to parameter `gm_id_to_group_id` with type `Array` in function `MetadataRef.__init__`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_v2.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `MemoryRef` is not assignable to parameter `gm_id_to_m_offset` with type `Array` in function `MetadataRef.__init__`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_v2.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `ShapeDtypeStruct` is not assignable to parameter `lhs` with type `Array` in function `make_gmm_configs`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_v2.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `list[MetadataRef | Unknown]` is not assignable to parameter `scratch_shapes` with type `Mapping[str, ScratchShape | ScratchShapeTree] | Sequence[ScratchShape | ScratchShapeTree | None]` in function `jax._src.pallas.mosaic.core.PrefetchScalarGridSpec.__init__`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_v2.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `list[MetadataRef | Unknown]` is not assignable to parameter `scratch_shapes` with type `Mapping[str, ScratchShape | ScratchShapeTree] | Sequence[ScratchShape | ScratchShapeTree | None]` in function `jax._src.pallas.mosaic.core.PrefetchScalarGridSpec.__init__`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_v2.py",
+      "name": "unsupported-operation",
+      "concise_description": "`*` is not supported between `Array` and `None`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/megablox/gmm_v2.py",
+      "name": "unsupported-operation",
+      "concise_description": "`+` is not supported between `int` and `tuple[int, ...]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `cost_estimate` with type `CostEstimate | None` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `cost_estimate` with type `CostEstimate | None` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `debug` with type `bool` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `debug` with type `bool` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `grid` with type `tuple[GridElement, ...]` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `grid` with type `tuple[GridElement, ...]` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `input_output_aliases` with type `Mapping[int, int]` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `input_output_aliases` with type `Mapping[int, int]` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `metadata` with type `dict[str, str] | None` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `metadata` with type `dict[str, str] | None` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `scratch_shapes` with type `Mapping[str, ScratchShape | ScratchShapeTree] | Sequence[ScratchShape | ScratchShapeTree | None]` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/moe_tp_dense_fp4/kernel.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `InterpretParams` is not assignable to parameter `scratch_shapes` with type `Mapping[str, ScratchShape | ScratchShapeTree] | Sequence[ScratchShape | ScratchShapeTree | None]` in function `jax._src.pallas.pallas_call.pallas_call`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, Array, Array | None, Array]` is not assignable to declared return type `tuple[Array, ...]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, Array, SharedScales | Unknown | None]` is not assignable to declared return type `tuple[Array, Array, Array]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, Array, SharedScales | Unknown | None]` is not assignable to declared return type `tuple[Array, Array, Array]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_attention.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `None`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_attention_lse.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Array | None` is not assignable to parameter `a` with type `Array | builtins.bool | numpy.bool | complex | float | int | ndarray | number` in function `jax.numpy.sum`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_attention_lse.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Array | int | Unknown` is not assignable to parameter `x` with type `Array` in function `jax._src.pallas.mosaic.primitives.roll`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_attention_lse.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Array | tuple[Array | Unknown, ...] | Unknown` is not assignable to parameter `y` with type `Array | builtins.bool | numpy.bool | complex | float | int | ndarray | number` in function `jax.numpy.where`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_attention_lse.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `condition` with type `Array | builtins.bool | numpy.bool | complex | float | int | ndarray | number` in function `jax.numpy.where`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_attention_lse.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `condition` with type `Array | builtins.bool | numpy.bool | complex | float | int | ndarray | number` in function `jax.numpy.where`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_attention_lse.py",
+      "name": "unsupported-operation",
+      "concise_description": "Cannot set item in `list[None]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_attention_lse.py",
+      "name": "unsupported-operation",
+      "concise_description": "`+` is not supported between `None` and `Array`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_attention_lse.py",
+      "name": "unsupported-operation",
+      "concise_description": "`<` is not supported between `Array` and `None`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_dcp.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, Array, Array | None, Array]` is not assignable to declared return type `tuple[Array, ...]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_dcp_fused.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `astype`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_dcp_heads.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Array | Unknown | None` is not assignable to parameter `x` with type `Array | builtins.bool | numpy.bool | complex | float | int | ndarray | number` in function `jax.numpy.where`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_dcp_heads.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `None` is not assignable to parameter `candidates` with type `Array` in function `attend_and_merge`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_dcp_heads.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `Array | int` is not assignable to parameter `scale_cache` with type `Array | None` in function `exchange_head_pages_start`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_dcp_heads.py",
+      "name": "bad-argument-type",
+      "concise_description": "Unpacked keyword argument `Array | int` is not assignable to parameter `scale_row0` with type `int` in function `exchange_head_pages_start`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_dcp_heads.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `tuple` has no attribute `reshape`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_indexer.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `list[Array | None]` is not assignable to parameter `arrays` with type `Array | Sequence[ArrayLike] | ndarray` in function `jax.numpy.concatenate`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_indexer.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `list[Array | None]` is not assignable to parameter `arrays` with type `Array | Sequence[ArrayLike] | ndarray` in function `jax.numpy.concatenate`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_indexer.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `list[Array | None]` is not assignable to parameter `arrays` with type `Array | Sequence[ArrayLike] | ndarray` in function `jax.numpy.concatenate`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_indexer.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `None`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_indexer.py",
+      "name": "unsupported-operation",
+      "concise_description": "`*` is not supported between `Array` and `None`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/msa_indexer.py",
+      "name": "unsupported-operation",
+      "concise_description": "`*` is not supported between `Array` and `None`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/sparse_core/ragged_gather_reduce_v3.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Ref` is not assignable to parameter `ref` with type `AbstractRef | TransformedRef` in function `jax._src.pallas.mosaic.sc_primitives.addupdate_scatter`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/sparse_core/ragged_gather_reduce_v3.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Ref` is not assignable to parameter `ref` with type `AbstractRef | TransformedRef` in function `jax._src.pallas.mosaic.sc_primitives.addupdate_scatter`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/sparse_core/ragged_gather_reduce_v3.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Ref` has no attribute `bitcast`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/sparse_core/ragged_gather_reduce_v3.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Ref` has no attribute `bitcast`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/sparse_core/ragged_gather_v2_even.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Ref` has no attribute `bitcast`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/kernels/sparse_core/ragged_gather_v2_even.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Ref` has no attribute `bitcast`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/model.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Parameter` has no attribute `weight_loader`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/model.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Parameter` has no attribute `weight_loader`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/model.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `index_reuse_full`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/model.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `score_bound`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/model.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `score_bound`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/model.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/moe.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `list[Rows]` is not assignable to parameter `tensors` with type `list[Tensor] | tuple[Tensor, ...]` in function `torch._C._VariableFunctions.cat`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/moe.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Tensor, Tensor | tuple[Tensor, Tensor] | None, Tensor]` is not assignable to declared return type `tuple[Tensor, tuple[Tensor, Tensor] | None, Tensor]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/moe.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `FusedMoEMethodBase` has no attribute `apply_monolithic_shared`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/moe.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `torch._C.TensorBase.view` called with arguments: (Module | Size | Tensor)"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/moe.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `torch._C.TensorBase.view` called with arguments: (Module | Size | Tensor)"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/moe.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/moe.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/moe.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/nvfp4.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Self@VllmNvfp4MoEMethod` is not assignable to parameter `self` with type `ModelOptNvFp4FusedMoE` in function `vllm.model_executor.layers.quantization.modelopt.ModelOptNvFp4FusedMoE.create_weights`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/nvfp4.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `tuple[Module | Tensor, Module | Tensor] | None` is not assignable to parameter `tp_dense` with type `tuple[Tensor, Tensor] | None` in function `vllm_torchtpu.models.minimax_m3.experimental.fused_moe.fused_moe_gmm_shared`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `SharedScales | Unknown | None` is not assignable to parameter `scale_cache` with type `Array | None` in function `vllm_torchtpu.models.minimax_m3.experimental.kernels.msa_dcp.msa_attend_dcp`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `SharedScales | Unknown | None` is not assignable to parameter `scale_cache` with type `Array | None` in function `vllm_torchtpu.models.minimax_m3.experimental.kernels.msa_dcp.msa_write_and_candidates_dcp`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `SharedScales | Unknown | None` is not assignable to parameter `scale_cache` with type `Array | None` in function `vllm_torchtpu.models.minimax_m3.experimental.kernels.msa_dcp.msa_write_dcp`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `SharedScales | Unknown | None` is not assignable to parameter `scale_cache` with type `Array | None` in function `vllm_torchtpu.models.minimax_m3.experimental.kernels.msa_dcp.msa_write_dcp`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, ...]` is not assignable to declared return type `tuple[Array, Array, Array, Array]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, ...]` is not assignable to declared return type `tuple[Array, Array, Array]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, ...]` is not assignable to declared return type `tuple[Array, Array, Array]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, ...]` is not assignable to declared return type `tuple[Array, Array, Array]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, ...]` is not assignable to declared return type `tuple[Array, Array]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, ...]` is not assignable to declared return type `tuple[Array, Array]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Array, ...]` is not assignable to declared return type `tuple[Array, Array]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `tuple[Tensor, ...]` is not assignable to declared return type `tuple[Tensor, Tensor, Tensor]`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `shape`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `shape`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/ops/msa.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `shape`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `scale_e8m0` with type `Tensor` in function `dequantize_mxfp8`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `scale_e8m0` with type `Tensor` in function `requantize_mxfp8_per_channel`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `w_s` with type `Tensor` in function `vllm_torchtpu.layers.adapter.linear_common.quantized_matmul`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `weight` with type `Tensor` in function `dequantize_mxfp8`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `weight` with type `Tensor` in function `requantize_mxfp8_per_channel`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `list[Module | Tensor]` is not assignable to parameter `tensors` with type `Sequence[Tensor] | Tensor | None` in function `vllm_torchtpu.utils.synchronize_tensors`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `list[Module | Tensor]` is not assignable to parameter `tensors` with type `Sequence[Tensor] | Tensor | None` in function `vllm_torchtpu.utils.synchronize_tensors`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `list[int]` is not assignable to parameter `value` with type `Module | Tensor` in function `torch.nn.modules.module.Module.__setattr__`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "bad-override",
+      "concise_description": "Class member `MiniMaxM3QuantConfig.get_name` overrides parent class `VllmNvfp4Config` in an inconsistent manner"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `swiglu_alpha`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `swiglu_beta`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `swiglu_limit`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `value`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/quant.py",
+      "name": "unsupported-operation",
+      "concise_description": "`*` is not supported between `Tensor` and `Module`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/runner.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Tensor` has no attribute `org_vocab_size`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/runner.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/runner.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `input_` with type `Tensor` in function `vllm.distributed.communication_op.tensor_model_parallel_all_gather`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Module | Tensor` is not assignable to parameter `t` with type `Tensor` in function `_all_gather_cpu`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "bad-index",
+      "concise_description": "Cannot index into `Module`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `Module | Tensor | Unknown` is not assignable to declared return type `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `Module | Tensor` is not assignable to declared return type `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `torch._C.TensorBase.to` called with arguments: (Module | Tensor | device)"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `torch._C.TensorBase.to` called with arguments: (Module | Tensor | device)"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `torch._C.TensorBase.to` called with arguments: (Module | Tensor | dtype)"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "not-callable",
+      "concise_description": "Expected a callable, got `Tensor`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "unsupported-operation",
+      "concise_description": "`*` is not supported between `Tensor` and `Module`"
+    },
+    {
+      "path": "src/vllm_torchtpu/models/minimax_m3/experimental/sp_o_proj.py",
+      "name": "unsupported-operation",
+      "concise_description": "`/` is not supported between `Module` and `Tensor`"
+    },
+    {
       "path": "src/vllm_torchtpu/models/vllm/deepseek_v4/attention.py",
       "name": "bad-assignment",
       "concise_description": "`(*args: Unknown, **kwargs: Unknown) -> None` is not assignable to attribute `Event` with type `type[Event]`"
